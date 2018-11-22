@@ -49,7 +49,7 @@ PolaRのディレクトリが ~/Programs/PolaR にあると仮定する。それ
 1. Threshファイルの生成
    ```
    Rscript ~/Programs/PolaR/ADCThresh.R [prefix]
-   e.g. Rscript ~/PolaR/ADCThresh.R 2015114034120
+   e.g. Rscript ~/Programs/PolaR/ADCThresh.R 2015114034120
    ```
 
    [prefix].Thresh.Rdata というファイルが生成される。以下、これを Thresh ファイルとして用いる。
@@ -66,7 +66,7 @@ PolaRのディレクトリが ~/Programs/PolaR にあると仮定する。それ
 
 1. Wire Grid挿入時刻を調べる [WGScan]
    ```
-   Rscript ~/PolaR/WGScan.R [prefix list]
+   Rscript ~/Programs/PolaR/WGScan.R [prefix list]
    e.g. Rscript WGScan.R 2015114014120 2015114021120 2015114024120 2015114031120 2015114034120 2015114041120 2015114044120 2015114051120 2015114054120 2015114061120 2015114064120 2015114071120 2015114074120 2015114081120 2015114084120
    ```
 
@@ -74,7 +74,7 @@ PolaRのディレクトリが ~/Programs/PolaR にあると仮定する。それ
 
 1. Bandpass tableの作成 [WGBP]
    ```
-   Rscript ~/PolaR/WGBP.R [thresh_L] [thresh_H] [gap thresh] [prefix list]
+   Rscript ~/Programs/PolaR/WGBP.R [thresh_L] [thresh_H] [gap thresh] [prefix list]
    e.g. Rscript WGBP.R 75 100 120 2015114014120 2015114021120 2015114024120 2015114031120 2015114034120 2015114041120 2015114044120 2015114051120 2015114054120 2015114061120 2015114064120 2015114071120 2015114074120 2015114081120 2015114084120
    ```
 
@@ -86,7 +86,7 @@ PolaRのディレクトリが ~/Programs/PolaR にあると仮定する。それ
 
    生成したBP.RdataをPDFファイルにプロットするには PlotBP.R を用いる。
    ```
-   Rscript ~/PolaR/PlotBP.R [BP.Rdata]
+   Rscript ~/Programs/PolaR/PlotBP.R [BP.Rdata]
    e.g. Rscript ~/PolaR/PlotBP.R 2016106013230.BP.Rdata
    ```
 
@@ -96,7 +96,7 @@ PolaRのディレクトリが ~/Programs/PolaR にあると仮定する。それ
 
 1. Delay cal table の作成 [WGdelay]
    ```
-   Rscript ~/PolaR/WGdelay.R [prefix list]
+   Rscript ~/Programs/PolaR/WGdelay.R [prefix list]
    e.g. Rscript WGdelay.R 2015114014120 2015114021120 2015114024120 2015114031120 2015114034120 2015114041120 2015114044120 2015114051120 2015114054120 2015114061120 2015114064120 2015114071120 2015114074120 2015114081120 2015114084120
    ```
 
@@ -104,7 +104,7 @@ PolaRのディレクトリが ~/Programs/PolaR にあると仮定する。それ
 
 1. Scan table and Tsys tableの生成
    ```
-   Rscript ~/PolaR/ScanPattern.R [Thresh file] [SAM45 Logging List]
+   Rscript ~/Programs/PolaR/ScanPattern.R [Thresh file] [SAM45 Logging List]
    e.g. Rscript ScanPattern.R 2015114034120.Thresh.Rdata SAM45.OMC2.as708fn.proj2.20150424125820 SAM45.OMC2.as708fn.proj2.20150424132159 SAM45.OMC2.as708fn.proj2.20150424135800 SAM45.OMC2.as708fn.proj2.20150424143449 SAM45.OMC2.as708fn.proj2.20150424151401 SAM45.OMC2.as708fn.proj2.20150424154513 SAM45.OMC2.as708fn.proj2.20150424172756 SAM45.OMC2.as708fn.proj2.20150424175156
    ```
    SAM45 ロギングファイルを参照して、天体のスキャンパターン, total power, Tsysの時系列値をデータフレームに収める。
@@ -113,7 +113,7 @@ PolaRのディレクトリが ~/Programs/PolaR にあると仮定する。それ
 
 1. Cross/power spectraをscan segment毎に積分
    ```
-   Rscript ~/PolaR/SpecInteg.R [Scan.Rdata]
+   Rscript ~/Programs/PolaR/SpecInteg.R [Scan.Rdata]
    e.g. Rscript SpecInteg.R 2015114020844.Scan.Rdata
    ```
 
@@ -124,7 +124,7 @@ PolaRのディレクトリが ~/Programs/PolaR にあると仮定する。それ
 
 1. D-term補正テーブルの作成
    ```
-   Rscript ~/PolaR/DtermUnpol.R [Scan.Rdata] [SPEC.Rdata] [WG.Rdata] [BP.Rdata]
+   Rscript ~/Programs/PolaR/DtermUnpol.R [Scan.Rdata] [SPEC.Rdata] [WG.Rdata] [BP.Rdata]
    e.g. Rscript ~/Programs/PolaR/DtermUnpol.R 2015114071043.Scan.Rdata 2015114071119.SPEC.Rdata 2015114014120.WG.Rdata 2015114014120.BP.Rdata
    ```
 
@@ -145,20 +145,20 @@ PolaRのディレクトリが ~/Programs/PolaR にあると仮定する。それ
 
    スペクトル線 (line)のI, Q, U, V を算出する
    ```
-   Rscript ~/PolaR/StokesSpec.R -S[Smoothing Window] -D[D-term file] -o[dAZ0] -O[dEL0] -b[dAZ1] -B[dEL1] -v[velocity gradient RA] -V[velocity gradient DEC] -p[PA range min] -P[PA range max] [Scan.Rdata] [SPEC.Rdata] [BP.Rdata] [WG.Rdata]
-   e.g. Rscript ~/PolaR/StokesSpec.R -S64 -D2015074035321.Dcomb.Rdata -b-2.04 -B-0.39 -o-0.41 -O-1.25 -v152 -V115 -p-180 -P180 2015074040644.Scan.Rdata 2015074040721.SPEC.Rdata 2015074030852.WG.Rdata 2015074030852.BP.Rdata
+   Rscript ~/Programs/PolaR/StokesSpec.R -S[Smoothing Window] -D[D-term file] -o[dAZ0] -O[dEL0] -b[dAZ1] -B[dEL1] -v[velocity gradient RA] -V[velocity gradient DEC] -p[PA range min] -P[PA range max] [Scan.Rdata] [SPEC.Rdata] [BP.Rdata] [WG.Rdata]
+   e.g. Rscript ~/Programs/PolaR/StokesSpec.R -S64 -D2015074035321.Dcomb.Rdata -b-2.04 -B-0.39 -o-0.41 -O-1.25 -v152 -V115 -p-180 -P180 2015074040644.Scan.Rdata 2015074040721.SPEC.Rdata 2015074030852.WG.Rdata 2015074030852.BP.Rdata
    ```
    ビームスクイントの補正量は[このページ](https://github.com/PolarisWorks/DataReduction/wiki/NML-Tau-Grid-Scan-for-Beam-Squint)を参考にして得る。-b-2.04 -B-0.39 -o-0.41 -O-1.25 となる。velocity gradientの単位は Hz/arcsec。
 
 1. Stokes Spectrumのプロット・Zeeman shiftの算出
    ```
-   Rscript ~/PolaR/PlotZeeman.R -l[line start] -L[line end] -p[plot start] -P[plot end] -I[IF number] -M[Line name] -S[source name] [STOKES.Rdata]
-   e.g. Rscript ~/PolaR/PlotZeeman.R -l1.73 -L1.87 -p1.5 -P2.0 -I2 -STMC-1 -MCCS 2015074040644.STOKES.Rdata
+   Rscript ~/Programs/PolaR/PlotZeeman.R -l[line start] -L[line end] -p[plot start] -P[plot end] -I[IF number] -M[Line name] -S[source name] [STOKES.Rdata]
+   e.g. Rscript ~/Programs/PolaR/PlotZeeman.R -l1.73 -L1.87 -p1.5 -P2.0 -I2 -STMC-1 -MCCS 2015074040644.STOKES.Rdata
    ```
 
 1. (optional) RHCP - LHCP間のbeam squint計測
    ```
-   Rscript ~/PolaR/PlotZeeman.R -S[SPEC.Rdata] -s[Scan.Rdata] -D[D-term file] -B[BP.Rdata] -W[WG.Rdata] -T[Thresh.Rdata] -l[line start frequency] -L[line end frequency]
+   Rscript ~/Programs/PolaR/PlotZeeman.R -S[SPEC.Rdata] -s[Scan.Rdata] -D[D-term file] -B[BP.Rdata] -W[WG.Rdata] -T[Thresh.Rdata] -l[line start frequency] -L[line end frequency]
    e.g. Rscript ~/Programs/PolaR/PolBeam.R -S2016106050611.SPEC.Rdata -s2016106050539.Scan.Rdata -D2016106022608.Dterm.Rdata -B2016106013230.BP.Rdata -W2016106013230.WG.Rdata -T2016106013230.Thresh.Rdata -l0.9 -L2.8
    ```
    line start/end frequency : baseband frequency in MHz
