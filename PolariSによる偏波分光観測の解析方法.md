@@ -37,7 +37,7 @@ This page is cloned from [Kagoshima University](https://mwg.sci.kagoshima-u.ac.j
    ```
 
 # 2. 基本的な手順
-PolaRのディレクトリが ~/PolaR にあると仮定する。それ以外のpathにある場合は適宜読み替える。
+PolaRのディレクトリが ~/Programs/PolaR にあると仮定する。それ以外のpathにある場合は適宜読み替える。
 1. 時刻ずれの調整 (観測時にPolariSの時刻調整がずれていた場合のみ）
    ```
    PolariTimeShift [file name] [Shift]
