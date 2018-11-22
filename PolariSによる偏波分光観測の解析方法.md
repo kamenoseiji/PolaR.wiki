@@ -48,7 +48,7 @@ PolaRのディレクトリが ~/PolaR にあると仮定する。それ以外の
 
 1. Threshファイルの生成
    ```
-   Rscript ~/PolaR/ADCThresh.R [prefix]
+   Rscript ~/Programs/PolaR/ADCThresh.R [prefix]
    e.g. Rscript ~/PolaR/ADCThresh.R 2015114034120
    ```
 
